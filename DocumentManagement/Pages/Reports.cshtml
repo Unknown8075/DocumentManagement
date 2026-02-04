@@ -1,0 +1,62 @@
+﻿@page
+@model ReportsModel
+
+<h2>Reports</h2>
+
+<form method="get">
+
+    From:
+    <input type="date" name="From" value="@Model.From?.ToString("yyyy-MM-dd")" />
+
+    To:
+    <input type="date" name="To" value="@Model.To?.ToString("yyyy-MM-dd")" />
+
+    Vendor:
+    <input type="text" name="Vendor" value="@Model.Vendor" />
+
+    Status:
+    <select name="Status">
+        <option value="">All</option>
+        <option value="Pending">Pending</option>
+        <option value="Approved">Approved</option>
+        <option value="Rejected">Rejected</option>
+    </select>
+
+    <button type="submit">Filter</button>
+</form>
+
+<hr />
+
+<p><strong>Total spend:</strong> @Model.TotalSpend</p>
+<p><strong>Total VAT:</strong> @Model.TotalVat</p>
+
+<a asp-page-handler="ExportExcel"
+   asp-route-From="@Model.From"
+   asp-route-To="@Model.To"
+   asp-route-Vendor="@Model.Vendor"
+   asp-route-Status="@Model.Status">
+    Export Excel
+</a>
+
+<table border="1" cellpadding="5">
+    <tr>
+        <th>Date</th>
+        <th>Vendor</th>
+        <th>Number</th>
+        <th>Status</th>
+        <th>Total</th>
+        <th>VAT</th>
+    </tr>
+
+    @foreach (var d in Model.Results)
+    {
+        <tr>
+            <td>@d.DocumentDate.ToShortDateString()</td>
+            <td>@d.VendorName</td>
+            <td>@d.DocumentNumber</td>
+            <td>@d.Status</td>
+            <td>@d.TotalAmount</td>
+            <td>@d.VatAmount</td>
+        </tr>
+    }
+</table>

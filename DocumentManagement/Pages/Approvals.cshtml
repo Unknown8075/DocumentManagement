@@ -1,0 +1,39 @@
+﻿@page
+@model ApprovalsModel
+
+<h2>Approvals – @Model.Role</h2>
+
+<p>Only documents assigned to your workflow step can be approved.</p>
+
+<table border="1" cellpadding="5">
+    <tr>
+        <th>Vendor</th>
+        <th>Number</th>
+        <th>Total</th>
+        <th>Status</th>
+        <th>Step</th>
+        <th>Actions</th>
+    </tr>
+
+    @foreach (var d in Model.Documents)
+    {
+        <tr>
+            <td>@d.VendorName</td>
+            <td>@d.DocumentNumber</td>
+            <td>@d.TotalAmount</td>
+            <td>@d.Status</td>
+            <td>@d.CurrentStep</td>
+            <td>
+                <form method="post" asp-page-handler="Approve">
+                    <input type="hidden" name="id" value="@d.Id" />
+                    <button type="submit">Approve</button>
+                </form>
+
+                <form method="post" asp-page-handler="Reject">
+                    <input type="hidden" name="id" value="@d.Id" />
+                    <button type="submit">Reject</button>
+                </form>
+            </td>
+        </tr>
+    }
+</table>

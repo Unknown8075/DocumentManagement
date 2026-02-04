@@ -1,0 +1,36 @@
+﻿@page
+@model UploadModel
+
+<h2>Upload document</h2>
+
+<form method="post" enctype="multipart/form-data" asp-page-handler="Submit">
+
+    <select asp-for="Type">
+        <option value="Invoice">Invoice</option>
+        <option value="CreditNote">Credit note</option>
+    </select>
+
+    <br /><br />
+
+    <input type="file" asp-for="UploadFile" />
+
+    <br /><br />
+
+    <button type="submit" asp-page-handler="Submit">Submit to workflow</button>
+</form>
+
+@if (Model.Extraction != null)
+{
+    <hr />
+
+    <form method="post" asp-page-handler="Submit">
+
+        <input asp-for="Extraction.VendorName" />
+        <input asp-for="Extraction.DocumentNumber" />
+        <input asp-for="Extraction.DocumentDate" />
+        <input asp-for="Extraction.TotalAmount" />
+        <input asp-for="Extraction.VatAmount" />
+
+        <button type="submit">Submit to workflow</button>
+    </form>
+}
